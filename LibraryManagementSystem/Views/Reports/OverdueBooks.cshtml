@@ -1,0 +1,17 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.BorrowRecord>
+@{ ViewBag.Title = "Overdue Books"; }
+<h2>Overdue Books</h2>
+<table class="table table-striped mt-3">
+    <thead><tr><th>Book</th><th>Borrower</th><th>Due Date</th><th>Days Overdue</th></tr></thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Book.Title</td>
+                <td>@item.ApplicationUser.UserName</td>
+                <td>@item.DueDate.ToString("yyyy-MM-dd")</td>
+                <td>@((DateTime.Today - item.DueDate).Days)</td>
+            </tr>
+        }
+    </tbody>
+</table>

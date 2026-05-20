@@ -113,11 +113,13 @@ namespace LibraryManagementSystem.Controllers
             return View(book);
         }
 
+        [Authorize(Roles = "Librarian,Administrator")]
         public ActionResult Create()
         {
             return View();
         }
 
+        [Authorize(Roles = "Librarian,Administrator")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create([Bind(Include = "Id,Title,Author,ISBN,Genre,Description,ImageUrl,IsAvailable")] Book book)
@@ -132,6 +134,7 @@ namespace LibraryManagementSystem.Controllers
             return View(book);
         }
 
+        [Authorize(Roles = "Librarian,Administrator")]
         public ActionResult Edit(int? id)
         {
             if (id == null)
@@ -148,6 +151,7 @@ namespace LibraryManagementSystem.Controllers
             return View(book);
         }
 
+        [Authorize(Roles = "Librarian,Administrator")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit([Bind(Include = "Id,Title,Author,ISBN,Genre,Description,ImageUrl,IsAvailable")] Book book)
@@ -162,6 +166,7 @@ namespace LibraryManagementSystem.Controllers
             return View(book);
         }
 
+        [Authorize(Roles = "Librarian,Administrator")]
         public ActionResult Delete(int? id)
         {
             if (id == null)

@@ -1,0 +1,12 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.BorrowTrend>
+@{ ViewBag.Title = "Borrowing Trends"; }
+<h2>Borrowing Trends</h2>
+<table class="table table-striped mt-3">
+    <thead><tr><th>Month</th><th>Total Borrows</th></tr></thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr><td>@item.Month</td><td>@item.Count</td></tr>
+        }
+    </tbody>
+</table>

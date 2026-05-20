@@ -30,5 +30,9 @@ namespace LibraryManagementSystem.Models
         [Display(Name = "Max Borrowable Items")]
         [Range(1, 20)]
         public int MaxBorrowableItems { get; set; } = 5;
+
+        [Range(0, 100)]
+        [Display(Name = "Fine Per Day")]
+        public decimal FinePerDay { get; set; } = 1.00m;
     }
 }

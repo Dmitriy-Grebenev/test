@@ -14,6 +14,7 @@ namespace LibraryManagementSystem.Controllers
         private ApplicationDbContext db = new ApplicationDbContext();
 
         // GET: BorrowRecords
+        [Authorize(Roles = "Librarian,Administrator")]
         public async Task<ActionResult> Index()
         {
             var borrowRecords = db.BorrowRecords.Include(b => b.Book).Include(b => b.ApplicationUser);
@@ -21,6 +22,7 @@ namespace LibraryManagementSystem.Controllers
         }
 
         // GET: BorrowRecords/Details/5
+        [Authorize(Roles = "Librarian,Administrator")]
         public async Task<ActionResult> Details(int? id)
         {
             if (id == null)

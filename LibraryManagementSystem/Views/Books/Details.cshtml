@@ -1,44 +1,54 @@
 ﻿@model LibraryManagementSystem.Models.Book
 
 @{
-    ViewBag.Title = "Book Details";
+    ViewBag.Title = "Details";
 }
 
-<h2>Book Details</h2>
+<h2>@Model.Title</h2>
 
-<div class="card mb-3">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-md-3">
-                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
-                {
-                    <img src="@Model.ImageUrl" class="img-fluid" alt="Book Cover" />
-                }
-            </div>
-            <div class="col-md-9">
-                <h3>@Model.Title</h3>
-                <p><strong>Author:</strong> @Model.Author</p>
-                <p><strong>ISBN:</strong> @Model.ISBN</p>
-                <p><strong>Genre:</strong> @Model.Genre</p>
-                <p><strong>Description:</strong> @Model.Description</p>
-                <p><strong>Availability:</strong> @(Model.IsAvailable ? "Available" : "Not Available")</p>
-
+<div class="row">
+    <div class="col-md-4">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid" alt="Book Cover" />
+        }
+    </div>
+    <div class="col-md-8">
+        <dl class="dl-horizontal">
+            <dt>Author</dt>
+            <dd>@Model.Author</dd>
+            <dt>ISBN</dt>
+            <dd>@Model.ISBN</dd>
+            <dt>Genre</dt>
+            <dd>@Model.Genre</dd>
+            <dt>Description</dt>
+            <dd>@Model.Description</dd>
+            <dt>Status</dt>
+            <dd>
                 @if (Model.IsAvailable)
                 {
-                    @Html.ActionLink("Borrow Book", "BorrowBook", "Borrow", new { id = Model.Id }, new { @class = "btn btn-success" })
+                    <span class="badge bg-success">Available</span>
                 }
-
-                @using (Html.BeginForm("ReserveBook", "Reservation", new { id = Model.Id }, FormMethod.Post, new { @class = "d-inline" }))
+                else
                 {
-                    @Html.AntiForgeryToken()
-                    <button type="submit" class="btn btn-warning">Reserve Book</button>
+                    <span class="badge bg-warning text-dark">Unavailable</span>
                 }
-            </div>
-        </div>
+            </dd>
+            <dt>Times Borrowed</dt>
+            <dd>@Model.BorrowCount</dd>
+        </dl>
     </div>
 </div>
 
 <p>
-    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }, new { @class = "btn btn-primary" })
+    @if (User.IsInRole("Administrator") || User.IsInRole("Librarian"))
+    {
+        @Html.ActionLink("Edit", "Edit", new { id = Model.Id }, new { @class = "btn btn-primary" }) @:|
+    }
     @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+
+    @if (Model.IsAvailable && User.Identity.IsAuthenticated)
+    {
+        @Html.ActionLink("Borrow Now", "BorrowBook", "Borrow", new { id = Model.Id }, new { @class = "btn btn-success" })
+    }
 </p>

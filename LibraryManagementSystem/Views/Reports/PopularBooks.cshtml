@@ -1,0 +1,17 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Book>
+@{ ViewBag.Title = "Popular Books"; }
+<h2>Most Borrowed Books</h2>
+<table class="table table-striped mt-3">
+    <thead><tr><th>Title</th><th>Author</th><th>Times Borrowed</th><th>Status</th></tr></thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Author</td>
+                <td>@item.BorrowCount</td>
+                <td>@(item.IsAvailable ? "Available" : "Checked Out")</td>
+            </tr>
+        }
+    </tbody>
+</table>

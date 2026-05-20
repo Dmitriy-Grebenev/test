@@ -6,6 +6,7 @@ using LibraryManagementSystem.Models;
 
 namespace LibraryManagementSystem.Controllers
 {
+    [Authorize(Roles = "Librarian,Administrator")]
     public class GenresController : Controller
     {
         private static List<Genre> genres = new List<Genre>

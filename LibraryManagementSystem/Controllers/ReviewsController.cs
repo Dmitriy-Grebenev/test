@@ -58,6 +58,7 @@ namespace LibraryManagementSystem.Controllers
         }
 
         // GET: Reviews/Edit/5
+        [Authorize(Roles = "Librarian,Administrator")]
         public async Task<ActionResult> Edit(int? id)
         {
             if (id == null)
@@ -76,6 +77,7 @@ namespace LibraryManagementSystem.Controllers
         // POST: Reviews/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Librarian,Administrator")]
         public async Task<ActionResult> Edit([Bind(Include = "Id,BookId,ApplicationUserId,Rating,Comment")] Review review)
         {
             if (ModelState.IsValid)
@@ -89,6 +91,7 @@ namespace LibraryManagementSystem.Controllers
         }
 
         // GET: Reviews/Delete/5
+        [Authorize(Roles = "Librarian,Administrator")]
         public async Task<ActionResult> Delete(int? id)
         {
             if (id == null)

@@ -1,0 +1,44 @@
+﻿@{
+    ViewBag.Title = "Reports Dashboard";
+}
+
+<h2>Reports Dashboard</h2>
+
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Borrowing Trends</h5>
+                <p class="card-text">monthly borrowing statistics for the last year.</p>
+                @Html.ActionLink("View Report", "BorrowingTrends", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Overdue Books</h5>
+                <p class="card-text">list of books not returned past due date.</p>
+                @Html.ActionLink("View Report", "OverdueBooks", null, new { @class = "btn btn-danger" })
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Active Readers</h5>
+                <p class="card-text">most active borrowers in the last 30 days.</p>
+                @Html.ActionLink("View Report", "ActiveReaders", null, new { @class = "btn btn-info" })
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Popular Books</h5>
+                <p class="card-text">top 20 most borrowed books of all time.</p>
+                @Html.ActionLink("View Report", "PopularBooks", null, new { @class = "btn btn-success" })
+            </div>
+        </div>
+    </div>
+</div>

@@ -10,6 +10,7 @@ using LibraryManagementSystem.Models;
 
 namespace LibraryManagementSystem.Controllers
 {
+    [Authorize(Roles = "Librarian,Administrator")]
     public class LibraryProfilesController : Controller
     {
         private ApplicationDbContext db = new ApplicationDbContext();
