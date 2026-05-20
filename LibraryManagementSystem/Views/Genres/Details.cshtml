@@ -1,0 +1,11 @@
+﻿@model LibraryManagementSystem.Models.Genre
+
+<h2>Genre Details</h2>
+
+<p><b>Name:</b> @Model.Name</p>
+<p><b>Description:</b> @Model.Description</p>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

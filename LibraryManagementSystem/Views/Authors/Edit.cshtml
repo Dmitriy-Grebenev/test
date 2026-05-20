@@ -1,0 +1,21 @@
+@model LibraryManagementSystem.Models.Author
+
+<h2>Edit Author</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <p>Name</p>
+    @Html.TextBoxFor(model => model.Name)
+
+    <p>Biography</p>
+    @Html.TextAreaFor(model => model.Biography)
+
+    <br />
+    <br />
+    <input type="submit" value="Save" />
+}
+
+<br />
+@Html.ActionLink("Back to List", "Index")

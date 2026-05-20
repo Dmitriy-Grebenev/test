@@ -1,0 +1,41 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.BorrowRecord>
+@{
+    ViewBag.Title = "Borrowing History";
+}
+
+<h2>Borrowing History</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<p>This page maintains the member borrowing history, including borrowed, returned, reserved and overdue records.</p>
+
+<table class="table table-striped table-bordered">
+    <tr>
+        <th>Book</th>
+        <th>Borrow/Reserve Date</th>
+        <th>Due Date</th>
+        <th>Return Date</th>
+        <th>Status</th>
+        <th>Fine</th>
+    </tr>
+
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@(item.Book != null ? item.Book.Title : "Unknown Book")</td>
+        <td>@item.BorrowDate.ToString("dd MMM yyyy")</td>
+        <td>@item.DueDate.ToString("dd MMM yyyy")</td>
+        <td>@(item.ReturnDate.HasValue ? item.ReturnDate.Value.ToString("dd MMM yyyy") : "-")</td>
+        <td>@item.Status</td>
+        <td>$@item.FineAmount.ToString("0.00")</td>
+    </tr>
+}
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No borrowing history is available yet.</div>
+}

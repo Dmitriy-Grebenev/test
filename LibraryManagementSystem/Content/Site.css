@@ -1,0 +1,97 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+/* Custom Styles */
+.navbar-inverse {
+    background-color: #2c3e50;
+    border-color: #1a252f;
+}
+
+.navbar-inverse .navbar-brand {
+    color: #ecf0f1;
+    font-weight: bold;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+    color: #bdc3c7;
+}
+
+.navbar-inverse .navbar-nav > li > a:hover {
+      color: #ffffff;
+      background-color: #34495e;
+}
+
+.body-content {
+    padding-top: 70px;
+    padding-bottom: 40px;
+}
+
+footer {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 0.9em;
+    margin-top: 20px;
+}
+body {
+    background-color: #f5f7fa;
+    font-family: Arial, sans-serif;
+}
+
+h2, h3 {
+    color: #2c3e50;
+    margin-top: 25px;
+}
+
+.table {
+    background-color: white;
+}
+
+.form-control {
+    max-width: 450px;
+    margin-bottom: 10px;
+}
+
+.btn {
+    margin-top: 10px;
+}
+
+.alert {
+    max-width: 600px;
+}
+
+
+/* Student 3 borrowing and transaction pages */
+.table td, .table th {
+    vertical-align: middle;
+}
+.card {
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.btn {
+    margin: 2px;
+}
+.badge {
+    font-size: 0.85rem;
+}
+.alert {
+    margin-top: 10px;
+}

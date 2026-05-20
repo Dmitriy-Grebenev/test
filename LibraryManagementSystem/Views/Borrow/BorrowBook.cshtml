@@ -1,0 +1,48 @@
+﻿@model LibraryManagementSystem.Models.Book
+@using LibraryManagementSystem.Models
+@{
+    ViewBag.Title = "Borrow Book";
+    var policy = ViewBag.Policy as LoanPolicy;
+}
+
+<h2>Borrow Book</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h4>@Model.Title</h4>
+        <p><strong>Author:</strong> @Model.Author</p>
+        <p><strong>Genre:</strong> @Model.Genre</p>
+        <p><strong>ISBN:</strong> @Model.ISBN</p>
+        <p><strong>Status:</strong> @(Model.IsAvailable ? "Available" : "Not Available")</p>
+        <p>@Model.Description</p>
+
+        @if (policy != null)
+        {
+            <div class="alert alert-info">
+                Loan duration: @policy.LoanDurationDays days | Renewal limit: @policy.RenewalLimit | Max borrowed items: @policy.MaximumBorrowableItems | Fine: $@policy.OverduePenaltyPerDay per overdue day
+            </div>
+        }
+
+        @if (Model.IsAvailable)
+        {
+            using (Html.BeginForm("BorrowBook", "Borrow", new { id = Model.Id }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-primary">Confirm Borrow</button>
+            }
+        }
+        else
+        {
+            <p class="text-danger">This book is not currently available for borrowing.</p>
+        }
+    </div>
+</div>
+
+<p>
+    @Html.ActionLink("Back to Books", "Index", "Books", null, new { @class = "btn btn-secondary" })
+</p>

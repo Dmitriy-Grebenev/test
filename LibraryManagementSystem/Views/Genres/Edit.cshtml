@@ -1,0 +1,21 @@
+﻿@model LibraryManagementSystem.Models.Genre
+
+<h2>Edit Genre</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <p>Name</p>
+    @Html.TextBoxFor(model => model.Name)
+
+    <p>Description</p>
+    @Html.TextAreaFor(model => model.Description)
+
+    <br />
+    <br />
+    <input type="submit" value="Save" />
+}
+
+<br />
+@Html.ActionLink("Back to List", "Index")

@@ -1,0 +1,51 @@
+Student 3 – Borrowing & Transactions update
+
+Original check:
+- The running project had BorrowRecordsController and BorrowRecord model.
+- Borrowing was only partly completed.
+- Missing/weak items from Student 3 allocation included separate BorrowController, ReservationController, FineController, reservation pages, my borrowed books page, borrowing history page, return confirmation page, model/view-model support for BorrowTransaction, Reservation, Fine and LoanPolicy, and member-focused transaction actions.
+
+Added in this updated ZIP:
+1. Controllers
+   - Controllers/BorrowController.cs
+   - Controllers/ReservationController.cs
+   - Controllers/FineController.cs
+
+2. Models / View Models
+   - Models/BorrowTransaction.cs
+   - Models/Reservation.cs
+   - Models/Fine.cs
+   - Models/LoanPolicy.cs
+
+3. Views
+   - Views/Borrow/BorrowBook.cshtml
+   - Views/Borrow/ReturnBook.cshtml
+   - Views/Borrow/MyBorrowedBooks.cshtml
+   - Views/Borrow/BorrowingHistory.cshtml
+   - Views/Reservation/Index.cshtml
+   - Views/Fine/Index.cshtml
+
+4. Functional updates
+   - Borrow available books.
+   - Reserve books.
+   - Cancel reservations.
+   - Return books with fine calculation.
+   - Renew borrowed books with a renewal limit.
+   - Track statuses: Borrowed, Reserved, Returned, Overdue.
+   - Display member-specific borrowed books and borrowing history.
+   - Display fines for overdue/late returned books.
+   - Max borrowable item check uses LibraryProfile.MaxBorrowableItems.
+   - Loan duration uses LibraryProfile.MaxLoanDays.
+   - BooksController now stores books in the database instead of only displaying static sample books.
+   - Navigation menu includes My Books, History, Reservations and Fines.
+
+How to run:
+1. Extract the ZIP.
+2. Open LibraryManagementSystem.sln in Visual Studio 2022.
+3. Restore NuGet packages if Visual Studio asks.
+4. Build > Rebuild Solution.
+5. Press F5 / IIS Express.
+6. Register or login, then test Books > Borrow / Reserve.
+
+Note:
+The added Student 3 models are view models so the existing database can keep running without adding new tables. Borrowing/reservation/fine data is saved using the existing BorrowRecord table.

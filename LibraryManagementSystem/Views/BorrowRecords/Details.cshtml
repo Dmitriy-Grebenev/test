@@ -1,0 +1,39 @@
+﻿@model LibraryManagementSystem.Models.BorrowRecord
+
+@{
+    ViewBag.Title = "Borrowing Details";
+}
+
+<h2>Borrowing Details</h2>
+
+<div>
+    <h4>Borrow Record</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Book</dt>
+        <dd>@Html.DisplayFor(model => model.Book.Title)</dd>
+
+        <dt>Member</dt>
+        <dd>@Html.DisplayFor(model => model.ApplicationUser.Email)</dd>
+
+        <dt>Borrow Date</dt>
+        <dd>@Html.DisplayFor(model => model.BorrowDate)</dd>
+
+        <dt>Due Date</dt>
+        <dd>@Html.DisplayFor(model => model.DueDate)</dd>
+
+        <dt>Return Date</dt>
+        <dd>@Html.DisplayFor(model => model.ReturnDate)</dd>
+
+        <dt>Fine Amount</dt>
+        <dd>$@Html.DisplayFor(model => model.FineAmount)</dd>
+
+        <dt>Status</dt>
+        <dd>@Html.DisplayFor(model => model.Status)</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

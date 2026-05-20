@@ -1,0 +1,24 @@
+﻿@model LibraryManagementSystem.Models.BorrowRecord
+@{
+    ViewBag.Title = "Return Book";
+    decimal calculatedFine = ViewBag.CalculatedFine != null ? (decimal)ViewBag.CalculatedFine : 0;
+}
+
+<h2>Return Book</h2>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h4>@(Model.Book != null ? Model.Book.Title : "Unknown Book")</h4>
+        <p><strong>Borrow Date:</strong> @Model.BorrowDate.ToString("dd MMM yyyy")</p>
+        <p><strong>Due Date:</strong> @Model.DueDate.ToString("dd MMM yyyy")</p>
+        <p><strong>Current Status:</strong> @Model.Status</p>
+        <p><strong>Fine if returned today:</strong> $@calculatedFine.ToString("0.00")</p>
+
+        @using (Html.BeginForm("ReturnBook", "Borrow", new { id = Model.Id }, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-success">Confirm Return</button>
+            @Html.ActionLink("Cancel", "MyBorrowedBooks", "Borrow", null, new { @class = "btn btn-secondary" })
+        }
+    </div>
+</div>

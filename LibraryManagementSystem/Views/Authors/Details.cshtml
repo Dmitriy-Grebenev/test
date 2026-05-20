@@ -1,0 +1,11 @@
+@model LibraryManagementSystem.Models.Author
+
+<h2>Author Details</h2>
+
+<p><b>Name:</b> @Model.Name</p>
+<p><b>Biography:</b> @Model.Biography</p>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

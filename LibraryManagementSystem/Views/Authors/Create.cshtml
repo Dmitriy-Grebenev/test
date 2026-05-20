@@ -1,0 +1,19 @@
+@model LibraryManagementSystem.Models.Author
+
+<h2>Create Author</h2>
+
+@using (Html.BeginForm())
+{
+    <p>Name</p>
+    @Html.TextBoxFor(model => model.Name)
+
+    <p>Biography</p>
+    @Html.TextAreaFor(model => model.Biography)
+
+    <br />
+    <br />
+    <input type="submit" value="Create" />
+}
+
+<br />
+@Html.ActionLink("Back to List", "Index")

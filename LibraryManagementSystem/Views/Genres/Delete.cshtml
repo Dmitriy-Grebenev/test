@@ -1,0 +1,16 @@
+﻿@model LibraryManagementSystem.Models.Genre
+
+<h2>Delete Genre</h2>
+
+<p>Are you sure?</p>
+
+<p><b>Name:</b> @Model.Name</p>
+
+@using (Html.BeginForm())
+{
+    <input type="submit" value="Delete" />
+}
+
+<br />
+@Html.ActionLink("Back to List", "Index")
+
